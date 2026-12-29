@@ -38,7 +38,7 @@ const projects: Project[] = [
   {
     id: 'blkgnit',
     number: '02',
-    title: 'BLKGNIT COLLAGE WEBSITE',
+    title: 'BLKGNIT COLLEGE WEBSITE',
     type: 'Institutional web platform',
     description: 'A modern, responsive official college website that makes a large amount of information feel easy to navigate.',
     stack: ['HTML5', 'CSS3', 'JavaScript'],
@@ -49,7 +49,7 @@ const projects: Project[] = [
   {
     id: 'geloof-solution',
     number: '03',
-    title: 'Geloof Solution Priview',
+    title: 'Geloof Solution Preview',
     type: 'Website rework',
     description: 'A reworked website with a sharper visual system, modern design language, and smooth interactions throughout.',
     stack: ['JavaScript', 'Web Design'],
