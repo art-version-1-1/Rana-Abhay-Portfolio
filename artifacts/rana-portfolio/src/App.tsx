@@ -18,6 +18,8 @@ type Project = {
   stack: string[];
   href: string;
   live: boolean;
+  previewImage?: string;
+  previewUrl?: string;
 };
 
 // Add future work here. Each project is intentionally self-contained so the work index can grow without changing the layout.
@@ -29,28 +31,31 @@ const projects: Project[] = [
     type: 'Interactive web experience',
     description: 'A retro desktop OS portfolio with a boot sequence, draggable windows, terminal, themes, sound, and a working contact form.',
     stack: ['HTML5', 'CSS3', 'JavaScript', 'Canvas API'],
-    href: 'https://github.com/rana-abhay1/portfolio.sys',
+    href: 'https://rana-abhay1.github.io/portfolio.sys/',
     live: true,
+    previewUrl: 'https://rana-abhay1.github.io/portfolio.sys/',
   },
   {
-    id: 'gnit-college',
+    id: 'blkgnit',
     number: '02',
-    title: 'GNIT College Website',
+    title: 'BLKGNIT COLLAGE WEBSITE',
     type: 'Institutional web platform',
     description: 'A modern, responsive official college website that makes a large amount of information feel easy to navigate.',
     stack: ['HTML5', 'CSS3', 'JavaScript'],
-    href: 'https://github.com/MohitManola/gnit-homePage',
-    live: false,
+    href: 'https://blkgnit.com/',
+    live: true,
+    previewImage: '/blkgnit-preview.jpg',
   },
   {
     id: 'geloof-solution',
     number: '03',
-    title: 'Geloof Solution',
+    title: 'Geloof Solution Priview',
     type: 'Website rework',
     description: 'A reworked website with a sharper visual system, modern design language, and smooth interactions throughout.',
     stack: ['JavaScript', 'Web Design'],
-    href: 'https://github.com/rana-abhay1/geloof-solution-private-limited',
-    live: false,
+    href: 'https://rana-abhay1.github.io/geloof-solution-private-limited/',
+    live: true,
+    previewImage: '/geloof-preview.png',
   },
   {
     id: 'python-tts',
@@ -74,15 +79,10 @@ const projects: Project[] = [
   },
 ];
 
-const skills = [
-  'JavaScript',
-  'HTML5 / CSS3',
-  'Python',
-  'UI / UX Design',
-  'API Integration',
-  'Responsive Design',
-  'React',
-  'Java',
+const skillGroups = [
+  { label: 'Build', skills: ['JavaScript', 'Python', 'React', 'Java'] },
+  { label: 'Interface', skills: ['HTML5 / CSS3', 'UI / UX Design', 'Responsive Design'] },
+  { label: 'Connect', skills: ['API Integration'] },
 ];
 
 const navItems = [
@@ -95,6 +95,7 @@ const navItems = [
 function Home() {
   const [activeSection, setActiveSection] = useState('about');
   const [copied, setCopied] = useState(false);
+  const [previewProjectId, setPreviewProjectId] = useState<string | null>(null);
   const heroRef = useRef<HTMLElement>(null);
   const trailRefs = useRef<(HTMLDivElement | null)[]>([]);
   const positionsRef = useRef<{ x: number; y: number; t: number }[]>([]);
@@ -337,11 +338,17 @@ function Home() {
               href={project.href}
               target={project.href.startsWith('http') ? '_blank' : undefined}
               rel={project.href.startsWith('http') ? 'noreferrer' : undefined}
-              aria-label={`${project.title}${project.href.startsWith('http') ? ' repository on GitHub' : ''}`}
+              aria-label={`Open ${project.title} in a new tab`}
               key={project.id}
               data-testid={`link-project-${project.id}`}
+              onMouseEnter={() => setPreviewProjectId(project.previewUrl ? project.id : null)}
+              onFocus={() => setPreviewProjectId(project.previewUrl ? project.id : null)}
               onMouseMove={handleCardMouseMove}
-              onMouseLeave={handleCardMouseLeave}
+              onBlur={() => setPreviewProjectId((current) => current === project.id ? null : current)}
+              onMouseLeave={(e) => {
+                handleCardMouseLeave(e);
+                setPreviewProjectId((current) => current === project.id ? null : current);
+              }}
             >
               <span className="project-number">{project.number}</span>
               <div>
@@ -350,6 +357,39 @@ function Home() {
                 <div className="project-stack">
                   {project.stack.map((tag) => <span className="stack-tag" key={tag}>{tag}</span>)}
                 </div>
+                {project.previewImage && (
+                  <div className="project-preview" aria-hidden="true">
+                    <div className="project-preview-bar">
+                      <span className="project-preview-dots">
+                        <span />
+                        <span />
+                        <span />
+                      </span>
+                      <span className="project-preview-url">blkgnit.com</span>
+                    </div>
+                    <img src={project.previewImage} alt="" loading="lazy" decoding="async" />
+                  </div>
+                )}
+                {project.previewUrl && previewProjectId === project.id && (
+                  <div className="project-preview" aria-hidden="true">
+                    <div className="project-preview-bar">
+                      <span className="project-preview-dots">
+                        <span />
+                        <span />
+                        <span />
+                      </span>
+                      <span className="project-preview-url">rana-abhay1.github.io</span>
+                    </div>
+                    <iframe
+                      className="project-preview-frame"
+                      src={project.previewUrl}
+                      title={`${project.title} live preview`}
+                      scrolling="no"
+                      sandbox="allow-scripts allow-same-origin"
+                      referrerPolicy="strict-origin-when-cross-origin"
+                    />
+                  </div>
+                )}
               </div>
               <p className="project-description project-aside">{project.description}</p>
               <span className="project-arrow" aria-hidden="true"><ArrowUpRight size={17} strokeWidth={1.5} /></span>
@@ -368,11 +408,21 @@ function Home() {
           <p className="skill-intro reveal delay-1">
             The best tool is the one that gets the idea across. <strong>These are the tools I reach for first.</strong>
           </p>
-          <div className="skill-grid reveal delay-2" data-testid="skill-list">
-            {skills.map((skill) => (
-              <div className="skill-card" key={skill} data-testid={`row-skill-${skill.toLowerCase().replaceAll(' ', '-')}`}>
-                <span className="skill-name">{skill}</span>
-                <span className="skill-marker" aria-hidden="true" />
+          <div className="skill-groups reveal delay-2" data-testid="skill-list">
+            {skillGroups.map((group) => (
+              <div className="skill-group" key={group.label}>
+                <h3 className="skill-group-label">{group.label}</h3>
+                <ul className="skill-tags">
+                  {group.skills.map((skill) => (
+                    <li
+                      className="skill-tag"
+                      key={skill}
+                      data-testid={`row-skill-${skill.toLowerCase().replaceAll(' ', '-')}`}
+                    >
+                      {skill}
+                    </li>
+                  ))}
+                </ul>
               </div>
             ))}
           </div>

@@ -553,7 +553,9 @@ button {
   will-change: background-color, transform;
 }
 
-.project-card:hover {
+.project-card:hover,
+.project-card:focus-visible {
+  z-index: 10;
   background: #161616;
   box-shadow: 8px 0 40px -10px rgba(241, 241, 241, .04);
 }
@@ -619,6 +621,84 @@ button {
   margin-top: 16px;
 }
 
+.project-preview {
+  position: absolute;
+  z-index: 11;
+  top: 50%;
+  right: 68px;
+  overflow: hidden;
+  width: min(390px, 40vw);
+  border: 1px solid #303030;
+  background: #0d0d0d;
+  box-shadow: 0 20px 70px rgba(0, 0, 0, .7);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(calc(-50% + 10px)) scale(.98);
+  transition:
+    opacity .24s var(--ease-soft),
+    transform .24s var(--ease-soft),
+    visibility 0s linear .24s;
+}
+
+.project-card:hover .project-preview,
+.project-card:focus-visible .project-preview {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-50%) scale(1);
+  transition-delay: 0s;
+}
+
+.project-preview-bar {
+  display: flex;
+  height: 27px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 9px;
+  border-bottom: 1px solid #303030;
+  background: #121212;
+}
+
+.project-preview-dots {
+  display: flex;
+  gap: 4px;
+}
+
+.project-preview-dots span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #545454;
+}
+
+.project-preview-url {
+  color: #777;
+  font-family: var(--app-font-mono);
+  font-size: .55rem;
+  letter-spacing: .04em;
+}
+
+.project-preview img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 8;
+  object-fit: cover;
+  object-position: center 43%;
+  transition: transform .6s var(--ease-soft);
+}
+
+.project-preview-frame {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 8;
+  border: 0;
+  overflow: hidden;
+}
+
+.project-card:hover .project-preview img {
+  transform: scale(1.025);
+}
+
 .stack-tag {
   padding: 6px 8px;
   border: 1px solid #303030;
@@ -649,46 +729,52 @@ button {
   font-weight: 500;
 }
 
-.skill-grid {
+.skill-groups {
+  border-top: 1px solid #343434;
+}
+
+.skill-group {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1px;
-  border: 1px solid #303030;
-  background: #303030;
+  grid-template-columns: minmax(105px, .42fr) minmax(0, 1.58fr);
+  gap: 22px;
+  align-items: start;
+  padding: 20px 0;
+  border-bottom: 1px solid #292929;
 }
 
-.skill-card {
+.skill-group-label {
+  margin: 0;
+  padding-top: 8px;
+  color: #777;
+  font-family: var(--app-font-mono);
+  font-size: .62rem;
+  font-weight: 400;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.skill-tags {
   display: flex;
-  min-height: 76px;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 18px 20px;
-  background: #0d0d0d;
-  transition: background-color .3s var(--ease-soft);
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.skill-card:hover {
-  background: #171717;
-}
-
-.skill-name {
+.skill-tag {
+  padding: 8px 11px;
+  border: 1px solid #303030;
   color: #d5d5d5;
-  font-size: .86rem;
+  font-size: .76rem;
+  line-height: 1.2;
+  transition: border-color .3s var(--ease-soft), color .3s var(--ease-soft), background-color .3s var(--ease-soft);
 }
 
-.skill-marker {
-  width: 5px;
-  height: 5px;
-  flex: 0 0 auto;
-  border-radius: 50%;
-  background: #777;
-  transition: background-color .3s var(--ease-soft), box-shadow .3s var(--ease-soft);
-}
-
-.skill-card:hover .skill-marker {
-  background: #ededed;
-  box-shadow: 0 0 9px rgba(237, 237, 237, .65);
+.skill-tag:hover {
+  border-color: #666;
+  color: #f1f1f1;
+  background: #151515;
 }
 
 .principles {
@@ -992,7 +1078,7 @@ button {
   }
 
   .about-copy,
-  .skill-grid {
+  .skill-groups {
     margin-top: 48px;
   }
 
@@ -1008,6 +1094,11 @@ button {
 
   .project-card:hover {
     transform: translateX(5px);
+  }
+
+  .project-preview {
+    right: 42px;
+    width: min(320px, calc(100vw - 64px));
   }
 
   .project-aside {
@@ -1040,9 +1131,19 @@ button {
     font-size: .52rem;
   }
 
-  .skill-card {
-    min-height: 68px;
-    padding: 16px 14px;
+  .skill-group {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 18px 0;
+  }
+
+  .skill-group-label {
+    padding-top: 0;
+  }
+
+  .skill-tag {
+    padding: 7px 9px;
+    font-size: .7rem;
   }
 
   .principles {
