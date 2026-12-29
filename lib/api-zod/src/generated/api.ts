@@ -17,16 +17,3 @@ export const HealthCheckResponse = zod.object({
 })
 
 
-/**
- * Increments the aggregate portfolio visitor count and returns the latest total.
- * @summary Record a portfolio visit
- */
-export const recordVisitResponseTotalVisitsMin = 0;
-
-
-
-export const RecordVisitResponse = zod.object({
-  "totalVisits": zod.number().int().min(recordVisitResponseTotalVisitsMin)
-})
-
-

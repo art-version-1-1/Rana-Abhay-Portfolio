@@ -245,10 +245,6 @@ button {
   font-size: .6rem;
 }
 
-.nav-visits {
-  color: #c7c7c7;
-}
-
 .status-dot {
   width: 6px;
   height: 6px;
@@ -653,17 +649,27 @@ button {
   font-weight: 500;
 }
 
-.skill-list {
-  border-top: 1px solid #343434;
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  border: 1px solid #303030;
+  background: #303030;
 }
 
-.skill-row {
-  display: grid;
-  grid-template-columns: minmax(130px, .8fr) minmax(100px, 1.4fr) 50px;
-  gap: 22px;
+.skill-card {
+  display: flex;
+  min-height: 76px;
   align-items: center;
-  padding: 17px 0;
-  border-bottom: 1px solid #292929;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+  background: #0d0d0d;
+  transition: background-color .3s var(--ease-soft);
+}
+
+.skill-card:hover {
+  background: #171717;
 }
 
 .skill-name {
@@ -671,24 +677,18 @@ button {
   font-size: .86rem;
 }
 
-.skill-track {
-  height: 2px;
-  background: #2e2e2e;
+.skill-marker {
+  width: 5px;
+  height: 5px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #777;
+  transition: background-color .3s var(--ease-soft), box-shadow .3s var(--ease-soft);
 }
 
-.skill-fill {
-  height: 100%;
-  background: #dcdcdc;
-  transform-origin: left;
-  animation: grow-bar 1.25s cubic-bezier(.22, 1, .36, 1) both;
-  box-shadow: 0 0 8px 1px rgba(220, 220, 220, .15);
-}
-
-.skill-percent {
-  color: #777;
-  text-align: right;
-  font-family: var(--app-font-mono);
-  font-size: .64rem;
+.skill-card:hover .skill-marker {
+  background: #ededed;
+  box-shadow: 0 0 9px rgba(237, 237, 237, .65);
 }
 
 .principles {
@@ -886,11 +886,6 @@ button {
   to { transform: scaleX(1); }
 }
 
-@keyframes grow-bar {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
-
 @keyframes pulse {
   0%, 100% { opacity: .4; transform: scale(.8); }
   50% { opacity: 1; transform: scale(1.15); }
@@ -997,7 +992,7 @@ button {
   }
 
   .about-copy,
-  .skill-list {
+  .skill-grid {
     margin-top: 48px;
   }
 
@@ -1045,10 +1040,9 @@ button {
     font-size: .52rem;
   }
 
-  .skill-row {
-    grid-template-columns: minmax(96px, .8fr) minmax(70px, 1.2fr) 42px;
-    gap: 10px;
-    padding: 15px 0;
+  .skill-card {
+    min-height: 68px;
+    padding: 16px 14px;
   }
 
   .principles {

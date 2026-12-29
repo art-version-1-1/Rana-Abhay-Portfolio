@@ -9,8 +9,3 @@ export interface HealthStatus {
   status: string;
 }
 
-export interface VisitCount {
-  /** @minimum 0 */
-  totalVisits: number;
-}
-

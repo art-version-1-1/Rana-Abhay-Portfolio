@@ -7,4 +7,3 @@
  */
 
 export * from './healthStatus';
-export * from './visitCount';

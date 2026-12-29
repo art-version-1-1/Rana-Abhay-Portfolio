@@ -12,7 +12,6 @@ The site presents Rana's profile, education, projects, skills, certifications, s
 - Project list with expandable details and repository links
 - Copy-to-clipboard email action
 - GitHub and LinkedIn profile links
-- Persistent aggregate visitor counter in the navigation bar
 - Reduced-motion support for users who prefer less animation
 
 ## Tech stack
@@ -23,8 +22,6 @@ The site presents Rana's profile, education, projects, skills, certifications, s
 - React Query
 - Lucide React
 - Express 5
-- PostgreSQL
-- Drizzle ORM
 - OpenAPI, Orval, and generated Zod/API client types
 
 ## Project structure
@@ -44,15 +41,12 @@ lib/
 
 - Node.js
 - pnpm
-- PostgreSQL
 
 Install dependencies from the repository root:
 
 ```bash
 pnpm install
 ```
-
-For local API development, create a `.env` file from `.env.example` and provide a valid `DATABASE_URL`.
 
 ## Development
 
@@ -90,18 +84,6 @@ Build the workspace:
 ```bash
 pnpm run build
 ```
-
-## Visitor counter
-
-The frontend sends one `POST /api/visits` request when the page loads. The API stores a single aggregate total in the `visit_stats` table and returns the latest value:
-
-```json
-{
-  "totalVisits": 14
-}
-```
-
-The counter tracks page visits, not deduplicated unique people. It stores only the aggregate total and does not collect IP addresses or visitor profiles.
 
 ## License
 

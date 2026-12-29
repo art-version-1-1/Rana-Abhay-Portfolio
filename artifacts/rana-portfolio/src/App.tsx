@@ -3,15 +3,11 @@ import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react'
 const TRAIL_COUNT = 6;
 const TRAIL_INTERVAL = 40;
 import { ArrowUpRight, Check, Copy, Github, Linkedin, Mail, MoveUpRight } from 'lucide-react';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { useRecordVisit } from '@workspace/api-client-react';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
 import { Route, Switch, useLocation, Router as WouterRouter } from 'wouter';
-
-const queryClient = new QueryClient();
 
 type Project = {
   id: string;
@@ -79,14 +75,14 @@ const projects: Project[] = [
 ];
 
 const skills = [
-  { name: 'JavaScript', score: 90 },
-  { name: 'HTML5 / CSS3', score: 92 },
-  { name: 'Python', score: 80 },
-  { name: 'UI / UX Design', score: 85 },
-  { name: 'API Integration', score: 78 },
-  { name: 'Responsive Design', score: 88 },
-  { name: 'React', score: 27 },
-  { name: 'Java', score: 30 },
+  'JavaScript',
+  'HTML5 / CSS3',
+  'Python',
+  'UI / UX Design',
+  'API Integration',
+  'Responsive Design',
+  'React',
+  'Java',
 ];
 
 const navItems = [
@@ -99,23 +95,10 @@ const navItems = [
 function Home() {
   const [activeSection, setActiveSection] = useState('about');
   const [copied, setCopied] = useState(false);
-  const [visitCount, setVisitCount] = useState<number | null>(null);
   const heroRef = useRef<HTMLElement>(null);
   const trailRefs = useRef<(HTMLDivElement | null)[]>([]);
   const positionsRef = useRef<{ x: number; y: number; t: number }[]>([]);
   const rafRef = useRef(0);
-  const visitRecordedRef = useRef(false);
-  const recordVisit = useRecordVisit();
-
-  useEffect(() => {
-    if (visitRecordedRef.current) return;
-    visitRecordedRef.current = true;
-
-    recordVisit.mutate(undefined, {
-      onSuccess: (data) => setVisitCount(data.totalVisits),
-      onError: () => setVisitCount(null),
-    });
-  }, []);
 
   useEffect(() => {
     const sections = navItems
@@ -267,9 +250,6 @@ function Home() {
         <div className="nav-status" data-testid="status-availability">
           <span className="status-dot" aria-hidden="true" />
           <span className="nav-location">New Delhi / IST</span>
-          <span className="nav-visits" aria-live="polite">
-            {visitCount === null ? 'Visits / —' : `Visits / ${visitCount}`}
-          </span>
         </div>
       </header>
 
@@ -388,12 +368,11 @@ function Home() {
           <p className="skill-intro reveal delay-1">
             The best tool is the one that gets the idea across. <strong>These are the tools I reach for first.</strong>
           </p>
-          <div className="skill-list reveal delay-2" data-testid="skill-list">
+          <div className="skill-grid reveal delay-2" data-testid="skill-list">
             {skills.map((skill) => (
-              <div className="skill-row" key={skill.name} data-testid={`row-skill-${skill.name.toLowerCase().replaceAll(' ', '-')}`}>
-                <span className="skill-name">{skill.name}</span>
-                <span className="skill-track" aria-hidden="true"><span className="skill-fill" style={{ width: `${skill.score}%` }} /></span>
-                <span className="skill-percent">{skill.score}%</span>
+              <div className="skill-card" key={skill} data-testid={`row-skill-${skill.toLowerCase().replaceAll(' ', '-')}`}>
+                <span className="skill-name">{skill}</span>
+                <span className="skill-marker" aria-hidden="true" />
               </div>
             ))}
           </div>
@@ -477,14 +456,12 @@ function RoutedErrorBoundary({ children }: { children: ReactNode }) {
 
 function App() {
   return (
-    <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
-          <Router />
-        </WouterRouter>
-        <Toaster />
-      </TooltipProvider>
-    </QueryClientProvider>
+    <TooltipProvider>
+      <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
+        <Router />
+      </WouterRouter>
+      <Toaster />
+    </TooltipProvider>
   );
 }
 
